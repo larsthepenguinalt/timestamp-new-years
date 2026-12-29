@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timestamp New Years 🎉</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at 50% 0%, #34205d 0%, transparent 55%),
+        linear-gradient(135deg, #090817, #14102a 60%, #080817);
+    overflow: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffffffaa 50%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #ffffff99 50%, transparent),
+        radial-gradient(2px 2px at 80% 75%, #ffffff88 50%, transparent),
+        radial-gradient(2px 2px at 30% 85%, #ffffff88 50%, transparent);
+    background-size: 250px 250px;
+}
+
+.container {
+    width: min(90%, 700px);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 45px 25px;
+}
+
+.eyebrow {
+    display: inline-block;
+    border: 1px solid #a78bfa55;
+    background: #a78bfa18;
+    color: #c4b5fd;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 66px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    background: linear-gradient(90deg, #fff, #c4b5fd, #f0abfc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #a5a0bc;
+    font-size: 15px;
+    margin-bottom: 55px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.time-box {
+    background: linear-gradient(145deg, #ffffff12, #ffffff05);
+    border: 1px solid #ffffff1c;
+    border-radius: 18px;
+    padding: 27px 8px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px #0003;
+}
+
+.number {
+    font-size: clamp(30px, 7vw, 55px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: white;
+}
+
+.label {
+    font-size: 10px;
+    color: #a5a0bc;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    font-weight: 700;
+}
+
+.target {
+    margin-top: 38px;
+    color: #817b9b;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.target strong {
+    color: #c4b5fd;
+}
+
+.status {
+    margin-top: 25px;
+    color: #a78bfa;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#celebration {
+    display: none;
+    font-size: 24px;
+    font-weight: 800;
+    color: #f0abfc;
+    margin-top: 35px;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.footer {
+    margin-top: 55px;
+    color: #625d7b;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 480px) {
+    .countdown { gap: 7px; }
+    .time-box { padding: 20px 3px; border-radius: 12px; }
+    .label { font-size: 8px; letter-spacing: 1px; }
+    .subtitle { margin-bottom: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<canvas id="confetti"></canvas>
+
+<main class="container">
+
+    <div class="eyebrow">✦ A NEW ERA APPROACHES ✦</div>
+
+    <h1>Timestamp<br>New Years</h1>
+
+    <p class="subtitle">
+        Counting down to the legendary 1.8 billion.
+    </p>
+
+    <div class="countdown">
+        <div class="time-box">
+            <div class="number" id="days">00</div>
+            <div class="label">DAYS</div>
+        </div>
+
+        <div class="time-box">
+            <div class="number" id="hours">00</div>
+            <div class="label">HOURS</div>
+        </div>
+
+        <div class="time-box">
+            <div class="number" id="minutes">00</div>
+            <div class="label">MINUTES</div>
+        </div>
+
+        <div class="time-box">
+            <div class="number" id="seconds">00</div>
+            <div class="label">SECONDS</div>
+        </div>
+    </div>
+
+    <div class="target">
+        TARGET UNIX TIMESTAMP<br>
+        <strong>1,800,000,000</strong><br>
+        January 15, 2027 · 08:00 UTC
+    </div>
+
+    <div class="status" id="status">
+        ✨ Every second brings us closer...
+    </div>
+
+    <div id="celebration">
+        🎉 IT'S 1.8 BILLION! 🎉<br>
+        HAPPY TIMESTAMP NEW YEARS!
+    </div>
+
+    <div class="footer">
+        ONE TIMESTAMP. ONE MOMENT. ONE CELEBRATION.
+    </div>
+
+</main>
+
+<script>
+const TARGET = 1800000000;
+let celebrated = false;
+
+function updateCountdown() {
+    const now = Date.now() / 1000;
+    let remaining = Math.max(0, TARGET - now);
+
+    if (remaining <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+
+        document.getElementById("status").textContent =
+            "✦ THE MOMENT HAS ARRIVED ✦";
+
+        document.getElementById("celebration").style.display = "block";
+
+        if (!celebrated) {
+            celebrated = true;
+            startConfetti();
+        }
+
+        return;
+    }
+
+    const days = Math.floor(remaining / 86400);
+    const hours = Math.floor((remaining % 86400) / 3600);
+    const minutes = Math.floor((remaining % 3600) / 60);
+    const seconds = Math.floor(remaining % 60);
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// Confetti celebration
+function startConfetti() {
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = [
+        "#a78bfa", "#f0abfc", "#facc15",
+        "#34d399", "#60a5fa", "#fb7185", "#ffffff"
+    ];
+
+    const pieces = [];
+
+    for (let i = 0; i < 250; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * -canvas.height,
+            size: Math.random() * 9 + 4,
+            speed: Math.random() * 4 + 2,
+            drift: Math.random() * 4 - 2,
+            rotation: Math.random() * 360,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+            p.y += p.speed;
+            p.x += p.drift;
+            p.rotation += 3;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation * Math.PI / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2,
+                         p.size, p.size * 0.6);
+            ctx.restore();
+
+            if (p.y > canvas.height) {
+                p.y = -20;
+                p.x = Math.random() * canvas.width;
+            }
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+</script>
+
+</body>
+</html>
