@@ -26,7 +26,9 @@ body {
     background:
         radial-gradient(ellipse at 50% 0%, #34205d 0%, transparent 55%),
         linear-gradient(135deg, #090817, #14102a 60%, #080817);
-    overflow: hidden;
+
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 /* BACKGROUND LAYERS */
@@ -68,7 +70,8 @@ body {
     text-align: center;
     position: relative;
     z-index: 2;
-    padding: 45px 25px;
+    padding: 35px 25px;
+    margin: auto;
 }
 
 .eyebrow {
@@ -176,6 +179,58 @@ h1 {
     letter-spacing: 3px;
     color: #817b9b;
     font-weight: 700;
+}
+
+.unix-explanation {
+    margin-top: 35px;
+    padding: 22px 24px;
+    text-align: left;
+
+    background: linear-gradient(
+        145deg,
+        #a78bfa12,
+        #ffffff05
+    );
+
+    border: 1px solid #ffffff18;
+    border-radius: 16px;
+
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 35px #0002;
+}
+
+.explanation-title {
+    color: #c4b5fd;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.unix-explanation p {
+    color: #a5a0bc;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.unix-explanation strong {
+    color: #ddd6fe;
+}
+
+.unix-explanation a {
+    display: inline-block;
+    margin-top: 14px;
+
+    color: #c4b5fd;
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.unix-explanation a:hover {
+    color: #f0abfc;
+    text-decoration: underline;
 }
 
 /* CELEBRATION */
@@ -297,6 +352,27 @@ h1 {
 
     <div class="status" id="status">
         ✨ Every second brings us closer...
+    </div>
+
+    <div class="unix-explanation">
+        <div class="explanation-title">
+            ⏱ What is a Unix timestamp?
+        </div>
+
+        <p>
+            A Unix timestamp is the number of seconds that have
+            passed since January 1, 1970 (UTC), also known as
+            the <strong>Unix epoch</strong>.
+            It's a simple way computers keep track of time.
+        </p>
+
+        <a
+            href="https://developer.mozilla.org/en-US/docs/Glossary/Unix_time"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Learn more about Unix timestamps →
+        </a>
     </div>
 
     <div id="celebration">
