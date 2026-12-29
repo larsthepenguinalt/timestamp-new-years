@@ -153,6 +153,31 @@ h1 {
     font-weight: 600;
 }
 
+.total-seconds {
+    margin-top: 22px;
+    padding: 18px;
+    background: linear-gradient(145deg, #a78bfa12, #ffffff05);
+    border: 1px solid #a78bfa35;
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+}
+
+.total-seconds-number {
+    font-size: clamp(24px, 6vw, 38px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    color: #c4b5fd;
+}
+
+.total-seconds-label {
+    margin-top: 8px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #817b9b;
+    font-weight: 700;
+}
+
 /* CELEBRATION */
 
 #celebration {
@@ -255,6 +280,15 @@ h1 {
 
     </div>
 
+    <div class="total-seconds">
+        <div class="total-seconds-number" id="totalSeconds">
+            000000000
+        </div>
+        <div class="total-seconds-label">
+            TOTAL SECONDS REMAINING
+        </div>
+    </div>
+
     <div class="target">
         TARGET UNIX TIMESTAMP<br>
         <strong>1,800,000,000</strong><br>
@@ -292,12 +326,17 @@ function updateCountdown() {
     const now = Date.now() / 1000;
     let remaining = Math.max(0, TARGET - now);
 
+    document.getElementById("totalSeconds").textContent =
+    Math.ceil(remaining).toLocaleString("en-US");
+
     if (remaining <= 0) {
 
         document.getElementById("days").textContent = "00";
         document.getElementById("hours").textContent = "00";
         document.getElementById("minutes").textContent = "00";
         document.getElementById("seconds").textContent = "00";
+
+        document.getElementById("totalSeconds").textContent = "0";
 
         document.getElementById("status").textContent =
             "✦ THE MOMENT HAS ARRIVED ✦";
